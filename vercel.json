@@ -1,0 +1,51 @@
+{
+ "cleanUrls": true,
+ "rewrites": [
+  {
+   "source": "/api/register",
+   "destination": "https://decacorn-git-dev-taido-1693s-projects.vercel.app/api/register"
+  },
+  {
+   "source": "/api/invitee",
+   "destination": "https://decacorn-git-dev-taido-1693s-projects.vercel.app/api/invitee"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  },
+  {
+   "source": "/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=604800"
+    }
+   ]
+  },
+  {
+   "source": "/kit/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=3600"
+    }
+   ]
+  },
+  {
+   "source": "/api/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    }
+   ]
+  }
+ ]
+}
