@@ -2769,7 +2769,19 @@ html[data-lang=ja] .ic-go {
     d.hidden = false;
     $("#doneTitle").textContent = tx(kind === "already" ? "alreadyRegisteredTitle" : "thanksTitle");
     $("#doneBody").textContent = tx(kind === "already" ? "alreadyRegisteredBody" : "thanksBody");
-    window.scrollTo({ top: 0, behavior: "auto" });
+    const showDone = () => {
+      if (!matchMedia("(max-width: 900px), (max-aspect-ratio: 1/1)").matches) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      const pg = d.closest(".page") || d;
+      const top = pg.getBoundingClientRect().top + window.scrollY;
+      const end = d.getBoundingClientRect().bottom + window.scrollY;
+      const y = end - top > innerHeight - 24 ? d.getBoundingClientRect().top + window.scrollY - 24 : top - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+    };
+    showDone();
+    requestAnimationFrame(showDone);
     if (kind === "thanks") setTimeout(() => {
       const r = d.querySelector(".ring").getBoundingClientRect();
       for (let i = 0; i < 3; i++) setTimeout(() => fx.burst(r.left + r.width / 2, r.top + r.height / 2, 30, 1, { r: 5, confetti: true, life: 1.6 }), i * 160);
